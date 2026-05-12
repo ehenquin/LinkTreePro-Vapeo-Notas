@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eduardo Henquín | Enlaces</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/Gmj30XGx/icono.jpg">
+  <link rel="apple-touch-icon" href="https://i.postimg.cc/Gmj30XGx/icono.jpg">
+
+
+
+
+  <style>
+    /* --- VARIABLES DE COLOR --- */
+    :root {
+      --bg-top: #0f172a;
+      --bg-bottom: #3f4c6b;
+      --btn-bg: rgba(255, 255, 255, 0.1);
+      --btn-border: #ffffff;
+      --text-color: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--text-color);
+      padding: 40px 20px;
+
+      /* (AGREGADO) necesario para el fondo pro con zoom */
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Perfil */
+    .profile-container {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .avatar {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 2px solid white;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .username {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    /* Iconos Sociales superiores */
+    .social-bar {
+      display: flex;
+      gap: 25px;
+      margin-bottom: 40px;
+      font-size: 24px;
+    }
+
+    .social-bar a {
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .social-bar a:hover {
+      opacity: 0.7;
+      transform: scale(1.1);
+    }
+
+    /* Botones de Enlace */
+    .links-container {
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      border-radius: 50px;
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .link-card:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.02);
+    }
+
+    /* Estilo para el separador */
+    .separator {
+      width: 100%;
+      border: 0;
+      height: 1px;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+      margin: 10px 0;
+    }
+
+    .link-card i {
+      position: absolute;
+      left: 25px;
+      font-size: 18px;
+    }
+
+    .dots {
+      position: absolute;
+      right: 25px;
+      opacity: 0.5;
+      font-size: 12px;
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 12px;
+      opacity: 0.6;
+    }
+
+    .section-title {
+      margin: 35px 0 15px 0;
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 2px;
+      font-weight: 600;
+      opacity: 0.7;
+    }
+
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.5), transparent);
+      margin: 30px 0 10px 0;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* =========================================================
+       FONDO PRO: imagen real + zoom con scroll (NO rompe tu degradado)
+       ========================================================= */
+
+    /* Capa de imagen (muy tenue) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+
+      /* Imagen real elegida por vos (Unsplash ID D6P8FNyZxx4)
+         Nota: uso source.unsplash.com para obtener la imagen directa */
+      background-image:
+        url("https://plus.unsplash.com/premium_photo-1661963212517-830bbb7d76fc?auto=format&fit=crop&fm=jpg&q=80&w=2400");
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      /* Muy sobrio para no tapar tipografía ni el degradado */
+      opacity: 0.14;
+
+      transform: scale(var(--bg-zoom, 1));
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    /* Capa para proteger el texto (oscurece apenas, sin tapar el degradado) */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at top, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.38));
+      pointer-events: none;
+    }
+  </style>
+
+
+</head>
+
+<body>
+
+  <div class="profile-container">
+    <img src="https://i.ibb.co/wZ48fbCJ/edu.jpg" class="avatar" alt="Eduardo Henquín">
+    <h1 class="username">Dr. Eduardo R. Henquín</h1>
+  </div>
+
+  <div class="social-bar">
+    <a href="mailto:ehenquin@gmail.com" onclick="logClick('Email')"><i class="fa-regular fa-envelope"></i></a>
+    <a href="https://instagram.com/ehenquin" onclick="logClick('Instagram')"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://facebook.com/eduardo.henquin/" onclick="logClick('Facebook')"><i
+        class="fa-brands fa-facebook"></i></a>
+    <a href="https://wa.me/543424307388" onclick="logClick('WhatsApp')"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+
+
+
+
+  <div class="links-container">
+
+
+
+
+    <div class="section-title">NOTAS SOBRE VAPEO</div>
+
+    <a href="https://www.youtube.com/watch?v=LXaelCyrqmw" class="link-card"
+      onclick="logClick('Eduardo Henquin | El cigarrillo es una endemia mundial (Martín Sperati -Despacho Play) - 2026')">Martín
+      Sperati - Despacho Play - 2026
+      <span class="dots">⋮</span></a>
+
+    <a href="https://www.youtube.com/watch?v=ny2yBB6IAd0" class="link-card"
+      onclick="logClick('La ventaja de los dispositivos de vapeo es poder manejar la dependencia')">Martín
+      Sperati - Sol Play 91.5 - 2023
+      <span class="dots">⋮</span></a>
+
+    <a href="https://www.youtube.com/watch?v=B2k7Q_-xgc4" class="link-card"
+      onclick="logClick('Unidos Por El Vapeo!')">Unidos Por El Vapeo! - 2023
+      <span class="dots">⋮</span></a>
+
+    <a href="https://youtu.be/rMx69p7MKpc?si=HQXNQ_ZCF6rUQg1n" class="link-card"
+      onclick="logClick('Hernan Daicich - @FrecuenciaZero')">Hernan Daicich - @FrecuenciaZero - 2021
+      <span class="dots">⋮</span></a>
+
+    <a href="https://www.youtube.com/watch?v=U7HpxciY-iM" class="link-card"
+      onclick="logClick('TELEFE - Rosario')">TELEFE - Rosario - 2019
+      <span class="dots">⋮</span></a>
+
+    <a href="https://www.youtube.com/watch?v=YBIEvKfFVI8" class="link-card"
+      onclick="logClick('Recreo Diario Canal 13 Santa Fe')">Recreo Diario Canal 13 Santa Fe - 2018
+      <span class="dots">⋮</span></a>
+
+    <a href="https://www.youtube.com/watch?v=PNRUdjBEQHs" class="link-card" onclick="logClick('Estilo RPM - C5SF')">
+      Estilo RPM - C5SF - 2018
+      <span class="dots">⋮</span></a>
+
+    <hr class="separator">
+
+
+
+  </div>
+
+  <footer>Eduardo Henquín © 2026</footer>
+
+  <!-- (AGREGADO) Zoom del fondo con scroll -->
+  <script>
+    (function () {
+      const maxZoom = 1.8; //                            zoom final!!!!!!!!!!!
+      const minZoom = 0.95;
+
+      function onScroll() {
+        const doc = document.documentElement;
+        const scrollTop = window.scrollY || doc.scrollTop || 0;
+        const scrollMax = (doc.scrollHeight - window.innerHeight) || 1;
+
+        const t = Math.min(1, Math.max(0, scrollTop / scrollMax)); // 0..1
+        const zoom = minZoom + (maxZoom - minZoom) * t;
+
+        doc.style.setProperty('--bg-zoom', zoom.toFixed(4));
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+    })();
+  </script>
+
+  <!-- Tu script de logging (SIN CAMBIOS) -->
+  <script>
+    const LOG_URL = "https://script.google.com/macros/s/AKfycbwATJI3snGrUdXapC1rqzm70fhluJ4WM_FJHQJZTvBgq08XzK4bmBswR5QCAhIyT25W/exec";
+
+    async function enviarLog(evento, detalle) {
+      try {
+        await fetch(LOG_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify({
+            event: evento,
+            user: detalle,
+            page: "Linktree_Personal",
+            ua: navigator.userAgent
+          })
+        });
+      } catch (e) { console.log("Error de log"); }
+    }
+
+    window.onload = () => {
+      enviarLog("PAGINA_ABIERTA", "Visitante_Anonimo");
+    };
+
+    function logClick(linkName) {
+      enviarLog("CLIC_BOTON", linkName);
+    }
+  </script>
+
+</body>
+
+</html>
